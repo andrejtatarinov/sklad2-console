@@ -1,0 +1,1 @@
+# sklad2-console
