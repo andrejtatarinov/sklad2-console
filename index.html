@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Склад 2.0</title>
+  <title>SKLAD - Система управления складом</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,185 +15,654 @@
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: #f5f7fa;
       color: #1e293b;
+      min-height: 100vh;
     }
     
+    /* Шапка */
     .header {
       background: #1e293b;
       color: white;
-      padding: 12px 24px;
+      padding: 16px 32px;
       display: flex;
       align-items: center;
-      gap: 32px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
     
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .logo {
+      font-size: 24px;
       font-weight: 700;
-      font-size: 18px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+      padding: 8px 16px;
+      border-radius: 8px;
     }
     
-    .brand-ks {
-      background: #3b82f6;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 14px;
+    .logo:hover {
+      background: rgba(255,255,255,0.1);
     }
     
     .nav {
       display: flex;
-      gap: 16px;
+      gap: 8px;
     }
     
-    .nav a {
+    .nav-btn {
+      background: transparent;
       color: #cbd5e1;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 6px;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
       transition: all 0.2s;
     }
     
-    .nav a:hover {
+    .nav-btn:hover {
       background: rgba(255,255,255,0.1);
       color: white;
     }
     
-    .nav a.active {
+    .nav-btn.active {
       background: #3b82f6;
       color: white;
     }
     
+    /* Основной контент */
     .main {
-      padding: 24px;
+      padding: 32px;
+      max-width: 1400px;
+      margin: 0 auto;
     }
     
-    .operations {
-      display: flex;
-      gap: 24px;
+    .section {
+      display: none;
     }
     
-    .sidebar {
-      width: 240px;
-      background: white;
-      padding: 16px;
-      border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    
-    .sidebar h3 {
-      margin-top: 0;
-      color: #1e293b;
-      font-size: 14px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    
-    .sidebar ul {
-      list-style: none;
-    }
-    
-    .sidebar li a {
+    .section.active {
       display: block;
-      padding: 8px 12px;
+      animation: fadeIn 0.3s;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Главная страница */
+    .welcome {
+      background: white;
+      padding: 48px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    
+    .welcome h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: #1e293b;
+    }
+    
+    .welcome p {
+      font-size: 18px;
+      color: #64748b;
+    }
+    
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+    
+    .quick-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 32px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: left;
+    }
+    
+    .quick-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+    
+    .quick-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    
+    .quick-card p {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+    
+    /* Операции - карточки */
+    .operations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+    
+    .operation-card {
+      background: white;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+    
+    .operation-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-color: #3b82f6;
+    }
+    
+    .operation-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    
+    .operation-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+    
+    .operation-card p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    
+    /* Формы операций */
+    .operation-form {
+      background: white;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-top: 24px;
+    }
+    
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    
+    .form-header h2 {
+      font-size: 24px;
+      color: #1e293b;
+    }
+    
+    .back-btn {
+      background: #f1f5f9;
       color: #475569;
-      text-decoration: none;
+      border: none;
+      padding: 8px 16px;
       border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
       transition: all 0.2s;
     }
     
-    .sidebar li a:hover {
-      background: #eff6ff;
-      color: #3b82f6;
+    .back-btn:hover {
+      background: #e2e8f0;
     }
     
-    .content {
-      flex: 1;
-      background: white;
-      padding: 24px;
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #475569;
+      font-size: 14px;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    
+    .submit-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 12px 32px;
       border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.2s;
+      margin-top: 16px;
     }
     
-    .content h1 {
-      margin-top: 0;
+    .submit-btn:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+    
+    /* Отчёты */
+    .reports-placeholder {
+      background: white;
+      padding: 48px;
+      border-radius: 12px;
+      text-align: center;
+      color: #64748b;
+    }
+    
+    .reports-placeholder h2 {
       margin-bottom: 16px;
       color: #1e293b;
     }
     
-    .placeholder {
-      padding: 48px;
-      text-align: center;
-      color: #64748b;
-      background: #f8fafc;
-      border: 2px dashed #e2e8f0;
-      border-radius: 8px;
-    }
-    
-    .view {
+    /* Настройки */
+    .settings-form {
       background: white;
-      padding: 24px;
-      border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      padding: 32px;
+      border-radius: 12px;
+      max-width: 600px;
     }
     
-    .view h1 {
-      margin-top: 0;
+    .settings-form h2 {
+      margin-bottom: 24px;
       color: #1e293b;
     }
     
-    .wip {
-      color: #94a3b8;
-      font-style: italic;
+    /* Уведомления */
+    .notification {
+      position: fixed;
+      top: 80px;
+      right: 32px;
+      background: #10b981;
+      color: white;
+      padding: 16px 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: none;
+      animation: slideIn 0.3s;
+      z-index: 1000;
+    }
+    
+    .notification.show {
+      display: block;
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateX(400px); }
+      to { transform: translateX(0); }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <div class="brand">
-        <span class="brand-ks">КС</span>
-        <span class="brand-name">Склад 2.0</span>
+  <header class="header">
+    <div class="logo" onclick="showSection('home')">SKLAD</div>
+    <nav class="nav">
+      <button class="nav-btn" onclick="showSection('operations')">Операции</button>
+      <button class="nav-btn" onclick="showSection('reports')">Отчёты</button>
+      <button class="nav-btn" onclick="showSection('settings')">Настройки</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- Главная -->
+    <section id="home" class="section active">
+      <div class="welcome">
+        <h1>Добро пожаловать в SKLAD</h1>
+        <p>Система управления складом</p>
       </div>
-      <nav class="nav">
-        <a href="#operations" class="active">Операции</a>
-        <a href="#reports">Отчёты</a>
-        <a href="#settings">Настройки</a>
-        <a href="#ivan">ИИван</a>
-      </nav>
-    </header>
-    
-    <main class="main">
-      <div class="operations">
-        <aside class="sidebar">
-          <h3>Блоки склада</h3>
-          <ul>
-            <li><a href="#">Приёмка</a></li>
-            <li><a href="#">Хранение</a></li>
-            <li><a href="#">Отгрузка</a></li>
-            <li><a href="#">Инвентаризация</a></li>
-          </ul>
-        </aside>
-        
-        <div class="content">
-          <h1>Операции</h1>
-          <div class="placeholder">
-            Выберите блок склада в меню слева
-          </div>
+      
+      <div class="quick-actions">
+        <div class="quick-card" onclick="showOperation('receiving')">
+          <h3>📦 Новый приём</h3>
+          <p>Оформить поступление товара</p>
+        </div>
+        <div class="quick-card" onclick="showOperation('shipping')">
+          <h3>🚚 Новая отгрузка</h3>
+          <p>Оформить отгрузку товара</p>
+        </div>
+        <div class="quick-card" onclick="showOperation('processing')">
+          <h3>⚙️ Обработка</h3>
+          <p>Обработать товары на складе</p>
+        </div>
+        <div class="quick-card" onclick="showOperation('movement')">
+          <h3>🔄 Перемещение</h3>
+          <p>Переместить товары между зонами</p>
         </div>
       </div>
+    </section>
+
+    <!-- Операции -->
+    <section id="operations" class="section">
+      <h1 style="margin-bottom: 8px;">Операции</h1>
+      <p style="color: #64748b; margin-bottom: 24px;">Выберите тип операции</p>
       
-      <div class="view" style="display: none;">
-        <h1>Отчёты</h1>
-        <p class="wip">Раздел в разработке</p>
+      <div class="operations-grid">
+        <div class="operation-card" onclick="showOperation('receiving')">
+          <div class="operation-icon">📦</div>
+          <h3>Приём</h3>
+          <p>Приёмка товаров от поставщиков, проверка количества и качества</p>
+        </div>
+        
+        <div class="operation-card" onclick="showOperation('shipping')">
+          <div class="operation-icon">🚚</div>
+          <h3>Отгрузка</h3>
+          <p>Отправка товаров клиентам, формирование накладных</p>
+        </div>
+        
+        <div class="operation-card" onclick="showOperation('processing')">
+          <div class="operation-icon">⚙️</div>
+          <h3>Обработка</h3>
+          <p>Сортировка, упаковка, маркировка товаров</p>
+        </div>
+        
+        <div class="operation-card" onclick="showOperation('movement')">
+          <div class="operation-icon">🔄</div>
+          <h3>Перемещение</h3>
+          <p>Перемещение товаров между зонами хранения</p>
+        </div>
       </div>
+    </section>
+
+    <!-- Форма Приём -->
+    <section id="receiving" class="section">
+      <div class="operation-form">
+        <div class="form-header">
+          <h2>📦 Приём товара</h2>
+          <button class="back-btn" onclick="showSection('operations')">← Назад</button>
+        </div>
+        
+        <form onsubmit="submitForm(event, 'Приём оформлен')">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Номер поставки</label>
+              <input type="text" placeholder="Например: ПОСТ-2026-001" required>
+            </div>
+            <div class="form-group">
+              <label>Дата поступления</label>
+              <input type="date" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Поставщик</label>
+            <input type="text" placeholder="Название компании-поставщика" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Ответственный</label>
+            <input type="text" placeholder="ФИО сотрудника" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Комментарий</label>
+            <textarea rows="3" placeholder="Дополнительная информация"></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn">Оформить приём</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Форма Отгрузка -->
+    <section id="shipping" class="section">
+      <div class="operation-form">
+        <div class="form-header">
+          <h2>🚚 Отгрузка товара</h2>
+          <button class="back-btn" onclick="showSection('operations')">← Назад</button>
+        </div>
+        
+        <form onsubmit="submitForm(event, 'Отгрузка оформлена')">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Номер отгрузки</label>
+              <input type="text" placeholder="Например: ОТГР-2026-001" required>
+            </div>
+            <div class="form-group">
+              <label>Дата отгрузки</label>
+              <input type="date" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Получатель</label>
+            <input type="text" placeholder="Название компании-получателя" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Адрес доставки</label>
+            <input type="text" placeholder="Полный адрес" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Транспортная компания</label>
+            <select required>
+              <option value="">Выберите ТК</option>
+              <option>СДЭК</option>
+              <option>Почта России</option>
+              <option>Деловые Линии</option>
+              <option>Самовывоз</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="submit-btn">Оформить отгрузку</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Форма Обработка -->
+    <section id="processing" class="section">
+      <div class="operation-form">
+        <div class="form-header">
+          <h2>⚙️ Обработка товара</h2>
+          <button class="back-btn" onclick="showSection('operations')">← Назад</button>
+        </div>
+        
+        <form onsubmit="submitForm(event, 'Обработка запущена')">
+          <div class="form-group">
+            <label>Тип обработки</label>
+            <select required>
+              <option value="">Выберите тип</option>
+              <option>Сортировка</option>
+              <option>Упаковка</option>
+              <option>Маркировка</option>
+              <option>Проверка качества</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Артикул товара</label>
+            <input type="text" placeholder="Например: ART-001" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Количество</label>
+            <input type="number" min="1" placeholder="Штук" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Исполнитель</label>
+            <input type="text" placeholder="ФИО сотрудника" required>
+          </div>
+          
+          <button type="submit" class="submit-btn">Начать обработку</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Форма Перемещение -->
+    <section id="movement" class="section">
+      <div class="operation-form">
+        <div class="form-header">
+          <h2>🔄 Перемещение товара</h2>
+          <button class="back-btn" onclick="showSection('operations')">← Назад</button>
+        </div>
+        
+        <form onsubmit="submitForm(event, 'Перемещение оформлено')">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Откуда</label>
+              <select required>
+                <option value="">Зона отправления</option>
+                <option>Зона приёмки</option>
+                <option>Зона хранения A</option>
+                <option>Зона хранения B</option>
+                <option>Зона комплектации</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Куда</label>
+              <select required>
+                <option value="">Зона получения</option>
+                <option>Зона хранения A</option>
+                <option>Зона хранения B</option>
+                <option>Зона комплектации</option>
+                <option>Зона отгрузки</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Артикул товара</label>
+            <input type="text" placeholder="Например: ART-001" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Количество</label>
+            <input type="number" min="1" placeholder="Штук" required>
+          </div>
+          
+          <button type="submit" class="submit-btn">Переместить</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Отчёты -->
+    <section id="reports" class="section">
+      <div class="reports-placeholder">
+        <h2>📊 Отчёты</h2>
+        <p>Раздел в разработке</p>
+        <p style="margin-top: 16px; font-size: 14px;">Здесь будут доступны отчёты по операциям, остаткам и движению товаров</p>
+      </div>
+    </section>
+
+    <!-- Настройки -->
+    <section id="settings" class="section">
+      <div class="settings-form">
+        <h2>⚙️ Настройки</h2>
+        
+        <div class="form-group">
+          <label>Название склада</label>
+          <input type="text" value="Склад №2">
+        </div>
+        
+        <div class="form-group">
+          <label>Адрес</label>
+          <input type="text" value="г. Москва, ул. Складская, д. 1">
+        </div>
+        
+        <div class="form-group">
+          <label>Часовой пояс</label>
+          <select>
+            <option>UTC+3 (Москва)</option>
+            <option>UTC+5 (Екатеринбург)</option>
+            <option>UTC+7 (Красноярск)</option>
+          </select>
+        </div>
+        
+        <button class="submit-btn" onclick="submitForm(event, 'Настройки сохранены')">Сохранить</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="notification" class="notification"></div>
+
+  <script>
+    function showSection(sectionId) {
+      // Скрываем все секции
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       
-      <div class="view" style="display: none;">
-        <h1>Настройки</h1>
-        <p>Здесь будут параметры системы.</p>
-      </div>
-    </main>
-  </div>
+      // Показываем нужную
+      document.getElementById(sectionId).classList.add('active');
+      
+      // Обновляем активную кнопку навигации
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      
+      if (sectionId === 'operations') {
+        document.querySelectorAll('.nav-btn')[0].classList.add('active');
+      } else if (sectionId === 'reports') {
+        document.querySelectorAll('.nav-btn')[1].classList.add('active');
+      } else if (sectionId === 'settings') {
+        document.querySelectorAll('.nav-btn')[2].classList.add('active');
+      }
+    }
+    
+    function showOperation(operationId) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(operationId).classList.add('active');
+      document.querySelectorAll('.nav-btn')[0].classList.add('active');
+    }
+    
+    function submitForm(event, message) {
+      event.preventDefault();
+      showNotification(message);
+      event.target.reset();
+      setTimeout(() => showSection('operations'), 1500);
+    }
+    
+    function showNotification(message) {
+      const notification = document.getElementById('notification');
+      notification.textContent = message;
+      notification.classList.add('show');
+      
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Устанавливаем сегодняшнюю дату по умолчанию
+    document.querySelectorAll('input[type="date"]').forEach(input => {
+      input.valueAsDate = new Date();
+    });
+  </script>
 </body>
 </html>
